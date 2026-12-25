@@ -1,0 +1,85 @@
+on:
+  pull_request:
+    types: [opened, synchronize, closed]
+
+jobs:
+  preview-deploy:
+    runs-on: ubuntu-latest
+    if: forgejo.event.action != 'closed'
+    steps:
+      - name: Create/update preview and upsert PR comment
+        env:
+          APP_ID: ${{ vars.DOKPLOY_APP_ID }}
+          API: ${{ forgejo.server_url }}/api/v1/repos/${{ forgejo.repository }}
+          PR: ${{ forgejo.event.pull_request.number }}
+          BRANCH: ${{ forgejo.event.pull_request.head.ref }}
+          MARKER: "<!-- dokploy-preview -->"
+        run: |
+          set -eu
+
+          # 1. Create the preview (idempotent per branch: same branch -> same id/url)
+          RESP=$(curl -s -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
+            -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
+            -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}")
+          ID=$(echo "$RESP" | jq -r .previewDeploymentId)
+          URL=$(echo "$RESP" | jq -r .url)
+          echo "previewDeploymentId=$ID url=$URL"
+
+          # 2. Comment body: hidden marker + machine-readable id line
+          BODY="$MARKER
+          🚀 Preview deployment: $URL
+          previewDeploymentId=$ID"
+
+          # 3. Find our marker comment, update it; create it if missing
+          COMMENT_ID=$(curl -s "$API/issues/$PR/comments?limit=100" \
+            -H "Authorization: token $FORGEJO_TOKEN" \
+            | jq -r --arg m "$MARKER" '.[] | select(.body | contains($m)) | .id' | head -n1)
+
+          if [ -n "$COMMENT_ID" ] && [ "$COMMENT_ID" != "null" ]; then
+            curl -s -X PATCH "$API/issues/comments/$COMMENT_ID" \
+              -H "Authorization: token $FORGEJO_TOKEN" -H "content-type: application/json" \
+              -d "$(jq -nc --arg b "$BODY" '{body:$b}')" > /dev/null
+            echo "updated existing comment $COMMENT_ID"
+          else
+            curl -s -X POST "$API/issues/$PR/comments" \
+              -H "Authorization: token $FORGEJO_TOKEN" -H "content-type: application/json" \
+              -d "$(jq -nc --arg b "$BODY" '{body:$b}')" > /dev/null
+            echo "created new comment"
+          fi
+
+  preview-delete:
+    runs-on: ubuntu-latest
+    if: forgejo.event.action != 'closed'
+    steps:
+      - name: Delete the preview deployment
+        env:
+          DOKPLOY_KEY: ${{ secrets.DOKPLOY_KEY }}
+          APP_ID: ${{ vars.DOKPLOY_APP_ID }}
+          API: ${{ forgejo.server_url }}/api/v1/repos/${{ forgejo.repository }}
+          PR: ${{ forgejo.event.pull_request.number }}
+          BRANCH: ${{ forgejo.event.pull_request.head.ref }}
+          MARKER: "<!-- dokploy-preview -->"
+        run: |
+          set -eu
+
+          # 1. Recover the previewDeploymentId from our marker comment
+          BODY=$(curl -s "$API/issues/$PR/comments?limit=100" \
+            -H "Authorization: token $FORGEJO_TOKEN" \
+            | jq -r --arg m "$MARKER" '.[] | select(.body | contains($m)) | .body' | head -n1)
+          ID=$(echo "$BODY" | sed -n 's/.*previewDeploymentId=\([A-Za-z0-9-]*\).*/\1/p')
+
+          # 2. Fallback: re-calling create with the same branch returns the same id
+          if [ -z "$ID" ]; then
+            echo "no marker comment found, recovering id via idempotent create"
+            ID=$(curl -s -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
+              -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
+              -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}" \
+              | jq -r .previewDeploymentId)
+          fi
+
+          # 3. Delete the preview
+          curl -s -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.delete" \
+            -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
+            -d "{\"previewDeploymentId\":\"$ID\"}"
+          echo "deleted previewDeploymentId=$ID"
+    
