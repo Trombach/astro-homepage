@@ -49,7 +49,7 @@ jobs:
 
   preview-delete:
     runs-on: ubuntu-latest
-    if: forgejo.event.action != 'closed'
+    if: forgejo.event.action == 'closed'
     steps:
       - name: Delete the preview deployment
         env:
