@@ -20,18 +20,13 @@ jobs:
           set -eu
 
           # 1. Create the preview (idempotent per branch: same branch -> same id/url)
-          # Debug: log the effective URL, key length (never the value), and payload shape
-          echo "DOKPLOY_URL='${{ secrets.DOKPLOY_URL }}' key_length=$(printf '%s' '${{ secrets.DOKPLOY_KEY }}' | wc -c) app_id='$APP_ID' branch='$BRANCH'"
-          echo "payload: {\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}"
-          HTTP_CODE=$(curl -s -o resp.json -w '%{http_code}' -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
+          RESP=$(curl -s -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
             -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
             -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}")
-          echo "Dokploy previewDeployment.create -> HTTP $HTTP_CODE"
-          cat resp.json; echo
-          ID=$(jq -r .previewDeploymentId resp.json)
-          URL=$(jq -r .url resp.json)
+          ID=$(echo "$RESP" | jq -r .previewDeploymentId)
+          URL=$(echo "$RESP" | jq -r .url)
           if [ -z "$ID" ] || [ "$ID" = "null" ]; then
-            echo "ERROR: no previewDeploymentId in response (see above)"
+            echo "ERROR: previewDeployment.create failed: $RESP"
             exit 1
           fi
           echo "previewDeploymentId=$ID url=$URL"
@@ -81,12 +76,10 @@ jobs:
           # 2. Fallback: re-calling create with the same branch returns the same id
           if [ -z "$ID" ]; then
             echo "no marker comment found, recovering id via idempotent create"
-            HTTP_CODE=$(curl -s -o resp.json -w '%{http_code}' -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
+            ID=$(curl -s -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
               -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
-              -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}")
-            echo "Dokploy previewDeployment.create -> HTTP $HTTP_CODE"
-            cat resp.json; echo
-            ID=$(jq -r .previewDeploymentId resp.json)
+              -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}" \
+              | jq -r .previewDeploymentId)
           fi
 
           # 3. Delete the preview
