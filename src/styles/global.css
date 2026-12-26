@@ -89,7 +89,6 @@
     }
 
     @variant dark {
-      /* biome-ignore lint/suspicious/noDuplicateCustomProperties: ok for dark theme override */
       --background: 224 71.4% 4.1%;
       --foreground: 210 20% 98%;
       --card: 224 71.4% 4.1%;

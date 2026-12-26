@@ -27,14 +27,7 @@
     "rules": {
       "preset": "recommended",
       "nursery": {
-        "useSortedClasses": {
-          "level": "warn",
-          "fix": "safe",
-          "options": {
-            "attributes": ["class", "class:list"],
-            "functions": ["clsx"]
-          }
-        }
+        "useTailwindSortedClasses": "error"
       },
       "style": {
         "noRestrictedGlobals": {

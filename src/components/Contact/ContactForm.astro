@@ -34,16 +34,16 @@ const { data } = await getEntry(person);
   method="POST"
   action={actions.contact}
   autocomplete="on"
-  class="relative mx-auto flex w-full flex-col gap-5 rounded-xl border bg-background px-6 py-3 justify-center md:w-150 lg:max-w-(--breakpoint-lg) lg:px-12 lg:py-6"
+  class="bg-background relative mx-auto flex w-full flex-col justify-center gap-5 rounded-xl border px-6 py-3 md:w-150 lg:max-w-(--breakpoint-lg) lg:px-12 lg:py-6"
 >
   <Avatar
     image={data.avatar}
-    class="size-16 lg:size-24 absolute -right-4 lg:-right-5 -top-5 border-transparent"
+    class="absolute -top-5 -right-4 size-16 border-transparent lg:-right-5 lg:size-24"
   />
 
   <Heading class="mb-0">Get in Touch</Heading>
 
-  <div class="flex items-center gap-3 justify-start">
+  <div class="flex items-center justify-start gap-3">
     <AppLink
       as="a"
       appearance="secondary"

@@ -13,17 +13,17 @@ const { image } = Astro.props;
 
 <div
   class:list={[
-    "gradient basis-1/3 rounded-t-xl sm:rounded-l-xl flex flex-row sm:flex-col gap-5 pt-5 max-sm:justify-center items-center",
+    "gradient flex basis-1/3 flex-row items-center gap-5 rounded-t-xl pt-5 max-sm:justify-center sm:flex-col sm:rounded-l-xl",
     "[--gradient-direction:160deg] sm:[--gradient-direction:105deg]",
   ]}
 >
   <Avatar {image} class="size-24 @lg:size-32" />
-  <div class="max-w-fit max-h-fit rounded-full bg-background">
+  <div class="bg-background max-h-fit max-w-fit rounded-full">
     <AppLink
       as="a"
       href="/lukas-trombach.vcf"
       download="lukas-trombach.vcf"
-      class="text-center max-w-fit pl-3"
+      class="max-w-fit pl-3 text-center"
     >
       <PlusIcon />
       <span>Add</span>

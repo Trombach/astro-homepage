@@ -10,7 +10,7 @@ const { name = "", useArrow = false } = Astro.props;
 <div
   role="tooltip"
   data-tooltip-container={name}
-  class="hidden absolute max-content top-0 left-0 rounded-full bg-accent px-3 py-1"
+  class="max-content bg-accent absolute top-0 left-0 hidden rounded-full px-3 py-1"
 >
   {useArrow && (
     <slot name="arrow">

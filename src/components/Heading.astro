@@ -28,16 +28,16 @@ const title = sanitizeHtml(await Astro.slots.render("default"), {
 <Tag
   id={dash(title)}
   class:list={[
-    "relative isolate mb-6 text-nowrap p-2 text-left font-display",
+    "font-display relative isolate mb-6 p-2 text-left text-nowrap",
     "after:absolute after:bottom-[20%] after:left-0 after:h-4 after:w-28 after:-skew-x-12",
-    "motion-safe:hover:after:scale-x-150 motion-safe:after:transition-transform after:origin-left motion-safe:after:ease-[cubic-bezier(0.175,0.885,0.32,1.275)]",
+    "after:origin-left motion-safe:after:transition-transform motion-safe:after:ease-[cubic-bezier(0.175,0.885,0.32,1.275)] motion-safe:hover:after:scale-x-150",
     "text-primary-foreground",
     classList,
     className,
   ]}
   {...props}
 >
-  <span class="relative z-10 text-foreground">
+  <span class="text-foreground relative z-10">
     <Fragment set:text={titleCase(title)} />
   </span>
 </Tag>

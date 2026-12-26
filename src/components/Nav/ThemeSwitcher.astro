@@ -9,7 +9,7 @@ const options = ["auto", "dark", "light"] as const satisfies Theme[];
 
 <fieldset
   class:list={[
-    "relative isolate border border-solid flex rounded-full w-fit h-8 box-content",
+    "relative isolate box-content flex h-8 w-fit rounded-full border border-solid",
     "has-focus-visible:outline has-focus-visible:outline-offset-1",
     "has-[#auto-theme:checked]:[&>span]:translate-x-0",
     "has-[#dark-theme:checked]:[&>span]:translate-x-full",
@@ -46,8 +46,8 @@ const options = ["auto", "dark", "light"] as const satisfies Theme[];
   ))}
   <span
     class:list={[
-      "absolute -z-10 box-border  w-8 h-8 rounded-full",
-      "hover:border-primary pointer-events-none bg-primary/25",
+      "absolute -z-10 box-border h-8 w-8 rounded-full",
+      "hover:border-primary bg-primary/25 pointer-events-none",
       "transition-all duration-300 ease-in-out",
     ]}
   ></span>

@@ -1,6 +1,6 @@
 <!--markdownlint-disable MD033 MD041-->
 
-<div align=center>
+<div align="center">
   <img src="https://lukastrombach.dev/og/landing.webp" alt="logo" width="500">
 </div>
 

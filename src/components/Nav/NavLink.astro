@@ -14,8 +14,8 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, "");
   {href}
   class:list={[
     "font-display text-2xl sm:text-base",
-    "relative inline-block h-auto rounded-full py-3 tracking-wider p-2",
-    "group/link transition-colors duration-300 hover:bg-primary/25 hover:text-foreground",
+    "relative inline-block h-auto rounded-full p-2 py-3 tracking-wider",
+    "group/link hover:bg-primary/25 hover:text-foreground transition-colors duration-300",
     { "text-muted-foreground": !isActive },
   ]}
 >

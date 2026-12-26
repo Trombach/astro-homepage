@@ -6,7 +6,7 @@ const { tags } = Astro.props;
 
 <div class="mt-auto flex flex-row gap-1">
   {tags.map((tag) => (
-    <span class="rounded-full border px-2 py-1 font-mono text-xs tracking-tighter hover:bg-accent/50">
+    <span class="hover:bg-accent/50 rounded-full border px-2 py-1 font-mono text-xs tracking-tighter">
       {tag}
     </span>
   ))}

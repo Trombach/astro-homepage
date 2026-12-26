@@ -32,13 +32,13 @@ switch (url.hostname) {
   target="_blank"
   appearance="secondary"
   {href}
-  class="w-fit no-underline md:pl-1 md:pr-4 pt-1 pb-1"
+  class="w-fit pt-1 pb-1 no-underline md:pr-4 md:pl-1"
 >
   {forgeName === "github" && (
-    <GithubLogo class="size-9 [&_path]:fill-foreground" />
+    <GithubLogo class="[&_path]:fill-foreground size-9" />
   )}
   {forgeName === "codeberg" && <CodebergLogo class="size-9" />}
-  <span class="hidden font-mono text-sm md:inline leading-none translate-y-px">
+  <span class="hidden translate-y-px font-mono text-sm leading-none md:inline">
     {pathname}
   </span>
 </AppLink>

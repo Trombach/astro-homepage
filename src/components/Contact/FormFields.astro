@@ -52,7 +52,7 @@ const response = Astro.getActionResult(actions.contact);
 
 {formFields.map(({ label, tag: Tag, attributes }) => (
   <label for={attributes.id} class="flex flex-col gap-2">
-    <span class="block font-medium text-sm leading-6">{label}</span>
+    <span class="block text-sm leading-6 font-medium">{label}</span>
     <Tag
       transition:persist
       {...attributes}

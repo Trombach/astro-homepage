@@ -19,7 +19,7 @@ const me = {
 
 <ul
   class:list={[
-    "grid grid-cols-2 items-center content-evenly gap-x-2 @sm:gap-x-5 @md:gap-x-10 m-5 max-w-187.5 basis-2/3",
+    "m-5 grid max-w-187.5 basis-2/3 grid-cols-2 content-evenly items-center gap-x-2 @sm:gap-x-5 @md:gap-x-10",
     "[&>li]:col-span-2 [&>li:nth-child(n+2):nth-child(-n+5)]:col-span-1",
   ]}
 >
@@ -27,14 +27,14 @@ const me = {
     <li>
       <label
         for={key}
-        class="flex flex-col align-middle font-bold @lg:text-lg text-sm"
+        class="flex flex-col align-middle text-sm font-bold @lg:text-lg"
       >
-        <span class="block font-medium text-sm leading-6">{key}</span>
+        <span class="block text-sm leading-6 font-medium">{key}</span>
         <input
           name={key}
           readonly
           {value}
-          class="rounded-lg border bg-background px-3 py-2 font-mono @lg:text-base text-sm shadow-xs"
+          class="bg-background rounded-lg border px-3 py-2 font-mono text-sm shadow-xs @lg:text-base"
         />
       </label>
     </li>

@@ -15,7 +15,7 @@ onMount(() => {
   viewBox="0 0 312.49279 300"
   version="1.1"
   xmlns="http://www.w3.org/2000/svg"
-  class={"p-2 sm:p-3 lg:p-5 [&_path]:fill-none [&_path]:stroke-foreground [&_path]:stroke-2" +
+  class={"[&_path]:stroke-foreground p-2 sm:p-3 lg:p-5 [&_path]:fill-none [&_path]:stroke-2" +
     (className ?? "")}
 >
   {#if show}

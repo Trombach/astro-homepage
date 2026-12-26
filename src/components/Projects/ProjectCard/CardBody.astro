@@ -15,8 +15,8 @@ const { title, description, tools, tags } = Astro.props;
 const dashedTitle = dash(title);
 ---
 
-<div class="flex flex-col grow rounded-b-xl p-5">
-  <div class="my-3 flex flex-wrap gap-2 items-center justify-between">
+<div class="flex grow flex-col rounded-b-xl p-5">
+  <div class="my-3 flex flex-wrap items-center justify-between gap-2">
     <h2 class="font-semibold" transition:name={dashedTitle}>
       {titleCase(title)}
     </h2>
@@ -29,7 +29,7 @@ const dashedTitle = dash(title);
     )}
   </div>
   <p
-    class="font-mono text-muted-foreground text-sm mb-3"
+    class="text-muted-foreground mb-3 font-mono text-sm"
     transition:name={`${dashedTitle}-description`}
   >
     {description}

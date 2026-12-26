@@ -22,7 +22,7 @@ const { title, description = "Lukas' Homepage" } = Astro.props;
   lang="en"
   class:list={[
     "dark",
-    "leading-normal scroll-pt-(--header-height) scrollbar-gutter-stable",
+    "scroll-pt-(--header-height) scrollbar-gutter-stable leading-normal",
     "[--header-height:64px] lg:[--header-height:80px]",
     "has-target:motion-safe:scroll-smooth",
   ]}
@@ -48,11 +48,11 @@ const { title, description = "Lukas' Homepage" } = Astro.props;
     </slot>
     <NativeViewTransitions />
   </head>
-  <body class="antialiased bg-background text-foreground">
+  <body class="bg-background text-foreground antialiased">
     <Navbar />
     <main
       transition:name="main"
-      class="flex w-full flex-col items-center mt-(--header-height)"
+      class="mt-(--header-height) flex w-full flex-col items-center"
     >
       <slot />
     </main>

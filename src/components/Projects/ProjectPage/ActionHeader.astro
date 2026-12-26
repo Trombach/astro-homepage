@@ -7,7 +7,7 @@ import AppLink from "@components/AppLink.astro";
 <div
   id="project-action-header"
   class:list={[
-    "py-3 top-[calc(var(--header-height)-1px)] flex items-center justify-between",
+    "top-[calc(var(--header-height)-1px)] flex items-center justify-between py-3",
   ]}
 >
   <AppLink
@@ -23,7 +23,7 @@ import AppLink from "@components/AppLink.astro";
     as="button"
     appearance="secondary"
     popovertarget="toc-aside"
-    class="text-xs sm:text-sm l-xl:invisible"
+    class="l-xl:invisible text-xs sm:text-sm"
   >
     <ListIcon />
     <span>Table of Contents</span>

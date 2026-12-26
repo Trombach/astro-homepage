@@ -12,15 +12,15 @@ type Props = {
   id="toc-aside"
   popover="auto"
   class:list={[
-    "bg-background max-w-125 p-5 my-0 border rounded-xl grow self-start w-auto right-0 sticky",
-    "top-[calc(var(--header-height)+var(--offset))] [--offset:--spacing(2)] left-2 right-2",
-    "[[popover]]:fixed [[popover]]:[--offset:80px] [[popover]]:shadow-md",
+    "bg-background sticky right-0 my-0 w-auto max-w-125 grow self-start rounded-xl border p-5",
+    "top-[calc(var(--header-height)+var(--offset))] right-2 left-2 [--offset:--spacing(2)]",
+    "[[popover]]:fixed [[popover]]:shadow-md [[popover]]:[--offset:80px]",
   ]}
 >
-  <div class="relative border-muted pl-4 border-l-2">
+  <div class="border-muted relative border-l-2 pl-4">
     <span
       id="heading-indicator"
-      class="absolute -left-1.25 top-0 h-2 w-2 rounded-full bg-primary opacity-0 transition-[top_opacity]"
+      class="bg-primary absolute top-0 -left-1.25 h-2 w-2 rounded-full opacity-0 transition-[top_opacity]"
     ></span>
     <h1 class="mb-3 text-lg font-bold">On this page</h1>
     <nav id="secondary">
