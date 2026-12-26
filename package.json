@@ -20,7 +20,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "HOST=0.0.0.0 node dist/server/entry.mjs",
-    "ts:check": "astro check && svelte-check",
+    "ts:check": "tsc --noEmit --runExternalCode",
     "biome:write": "biome check --write .",
     "biome:check": "biome check .",
     "biome:staged": "biome check --staged --error-on-warnings --no-errors-on-unmatched .",
@@ -65,16 +65,16 @@
     "unplugin-icons": "^24.0.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@biomejs/biome": "2.6.12",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
     "@types/node": "^26.6.12",
     "@types/sanitize-html": "^2.16.2",
     "graphql": "^17.1.0",
     "graphql-tag": "^2.13.0",
     "husky": "^9.1.7",
-    "svelte-check": "^4.8.2",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.0"
   },
   "engines": {
     "pnpm": ">=12",

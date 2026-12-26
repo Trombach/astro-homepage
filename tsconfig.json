@@ -16,5 +16,15 @@
     },
     "jsx": "react-jsx",
     "jsxImportSource": "react"
-  }
+  },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    },
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "extensions": [".svelte"]
+    }
+  ]
 }
