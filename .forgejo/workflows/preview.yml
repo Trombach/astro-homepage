@@ -1,3 +1,5 @@
+name: preview
+
 on:
   pull_request:
     types: [opened, synchronize, closed]
@@ -18,11 +20,17 @@ jobs:
           set -eu
 
           # 1. Create the preview (idempotent per branch: same branch -> same id/url)
-          RESP=$(curl -s -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
+          HTTP_CODE=$(curl -s -o resp.json -w '%{http_code}' -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
             -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
             -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}")
-          ID=$(echo "$RESP" | jq -r .previewDeploymentId)
-          URL=$(echo "$RESP" | jq -r .url)
+          echo "Dokploy previewDeployment.create -> HTTP $HTTP_CODE"
+          cat resp.json; echo
+          ID=$(jq -r .previewDeploymentId resp.json)
+          URL=$(jq -r .url resp.json)
+          if [ -z "$ID" ] || [ "$ID" = "null" ]; then
+            echo "ERROR: no previewDeploymentId in response (see above)"
+            exit 1
+          fi
           echo "previewDeploymentId=$ID url=$URL"
 
           # 2. Comment body: hidden marker + machine-readable id line
@@ -53,7 +61,6 @@ jobs:
     steps:
       - name: Delete the preview deployment
         env:
-          DOKPLOY_KEY: ${{ secrets.DOKPLOY_KEY }}
           APP_ID: ${{ vars.DOKPLOY_APP_ID }}
           API: ${{ forgejo.server_url }}/api/v1/repos/${{ forgejo.repository }}
           PR: ${{ forgejo.event.pull_request.number }}
@@ -71,10 +78,12 @@ jobs:
           # 2. Fallback: re-calling create with the same branch returns the same id
           if [ -z "$ID" ]; then
             echo "no marker comment found, recovering id via idempotent create"
-            ID=$(curl -s -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
+            HTTP_CODE=$(curl -s -o resp.json -w '%{http_code}' -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
               -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
-              -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}" \
-              | jq -r .previewDeploymentId)
+              -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}")
+            echo "Dokploy previewDeployment.create -> HTTP $HTTP_CODE"
+            cat resp.json; echo
+            ID=$(jq -r .previewDeploymentId resp.json)
           fi
 
           # 3. Delete the preview
@@ -82,4 +91,3 @@ jobs:
             -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
             -d "{\"previewDeploymentId\":\"$ID\"}"
           echo "deleted previewDeploymentId=$ID"
-    
