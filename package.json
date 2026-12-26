@@ -45,7 +45,7 @@
     "@microflash/rehype-figure": "^2.1.4",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
-    "astro-altcha": "0.5.2",
+    "astro-altcha": "^0.5.3",
     "astro-og-canvas": "^0.13.3",
     "astro-starlight-remark-asides": "^0.0.7",
     "beasties": "^0.5.7",
@@ -74,7 +74,7 @@
     "graphql": "^17.1.0",
     "graphql-tag": "^2.13.0",
     "husky": "^9.1.7",
-    "typescript": "^7.1.0"
+    "typescript": "^7.1.2"
   },
   "engines": {
     "pnpm": ">=12",
