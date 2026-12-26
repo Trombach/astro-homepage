@@ -15,6 +15,7 @@ const {
 } = Astro.props;
 ---
 
+{/* @ts-expect-error -- https://github.com/withastro/compiler-rs/issues/210 */}
 <Tag
   class:list={[
     "no-underline!",
