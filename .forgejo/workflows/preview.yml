@@ -20,6 +20,9 @@ jobs:
           set -eu
 
           # 1. Create the preview (idempotent per branch: same branch -> same id/url)
+          # Debug: log the effective URL, key length (never the value), and payload shape
+          echo "DOKPLOY_URL='${{ secrets.DOKPLOY_URL }}' key_length=$(printf '%s' '${{ secrets.DOKPLOY_KEY }}' | wc -c) app_id='$APP_ID' branch='$BRANCH'"
+          echo "payload: {\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}"
           HTTP_CODE=$(curl -s -o resp.json -w '%{http_code}' -X POST "${{ secrets.DOKPLOY_URL }}/api/previewDeployment.create" \
             -H "x-api-key: ${{ secrets.DOKPLOY_KEY }}" -H "content-type: application/json" \
             -d "{\"applicationId\":\"$APP_ID\",\"branch\":\"$BRANCH\"}")
