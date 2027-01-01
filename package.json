@@ -49,7 +49,7 @@
     "astro-og-canvas": "^0.13.3",
     "astro-starlight-remark-asides": "^0.0.7",
     "beasties": "^0.5.7",
-    "canvaskit-wasm": "^0.42.0",
+    "canvaskit-wasm": "^0.43.0",
     "clsx": "^2.1.1",
     "linkedom": "^0.18.15",
     "minio": "^8.0.7",
